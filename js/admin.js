@@ -3,7 +3,7 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const E = LD.esc, M = LD.money;
-  const FALLBACK = "https://images.unsplash.com/photo-1733333737636-9b607a01edc3?fm=jpg&q=70&w=600&auto=format&fit=crop";
+  const FALLBACK = "https://images.unsplash.com/photo-1665610969769-b334e8bed838?fm=jpg&q=70&w=600&auto=format&fit=crop";
 
   const A = { rol: null, cfg: null, products: [], orders: [], tab: null, seen: new Set(JSON.parse(localStorage.getItem("ld_seen") || "[]")), pos: { items: {}, descuento: 0 }, timers: {} };
 

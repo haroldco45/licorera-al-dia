@@ -47,15 +47,15 @@ function haversineKm(a, b) {
 
 /* ---------- datos por defecto ---------- */
 const PHOTOS = {
-  hero1: "https://images.unsplash.com/photo-1718347478205-b896d59b1d6b?fm=jpg&q=70&w=1600&auto=format&fit=crop",
+  hero1: "https://images.unsplash.com/photo-1609330578888-d7d34c3f8718?fm=jpg&q=70&w=1600&auto=format&fit=crop",
   hero2: "https://images.unsplash.com/photo-1534238190030-235ef5040458?fm=jpg&q=70&w=1600&auto=format&fit=crop",
-  hero3: "https://images.unsplash.com/photo-1704183922780-9374ba7e2b21?fm=jpg&q=70&w=1600&auto=format&fit=crop",
+  hero3: "https://images.unsplash.com/photo-1725834387320-ef89e9478abd?fm=jpg&q=70&w=1600&auto=format&fit=crop",
   hero4: "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?fm=jpg&q=70&w=1600&auto=format&fit=crop",
-  shelf: "https://images.unsplash.com/photo-1733333737636-9b607a01edc3?fm=jpg&q=70&w=800&auto=format&fit=crop",
-  beer: "https://images.unsplash.com/photo-1567207448260-ed4cc6afbbc1?fm=jpg&q=70&w=800&auto=format&fit=crop",
+  shelf: "https://images.unsplash.com/photo-1665610969769-b334e8bed838?fm=jpg&q=70&w=800&auto=format&fit=crop",
+  beer: "https://images.unsplash.com/photo-1643508543350-2c2b679f304b?fm=jpg&q=70&w=800&auto=format&fit=crop",
   cold: "https://images.unsplash.com/photo-1643508543350-2c2b679f304b?fm=jpg&q=70&w=800&auto=format&fit=crop",
   pour: "https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?fm=jpg&q=70&w=800&auto=format&fit=crop",
-  store: "https://images.unsplash.com/photo-1718347478205-b896d59b1d6b?fm=jpg&q=70&w=800&auto=format&fit=crop",
+  store: "https://images.unsplash.com/photo-1609330578888-d7d34c3f8718?fm=jpg&q=70&w=800&auto=format&fit=crop",
   bar: "https://images.unsplash.com/photo-1534238190030-235ef5040458?fm=jpg&q=70&w=800&auto=format&fit=crop",
 };
 
@@ -128,9 +128,21 @@ function seedProducts() {
 }
 
 /* ---------- acceso a datos ---------- */
+// Fotos de ejemplo antiguas que mostraban marcas: se cambian por fotos sin marcas
+const FOTOS_VIEJAS = {
+  "photo-1567207448260-ed4cc6afbbc1": "photo-1643508543350-2c2b679f304b",
+  "photo-1733333737636-9b607a01edc3": "photo-1665610969769-b334e8bed838",
+  "photo-1718347478205-b896d59b1d6b": "photo-1609330578888-d7d34c3f8718",
+  "photo-1704183922780-9374ba7e2b21": "photo-1725834387320-ef89e9478abd",
+};
 async function getJSON(key, def) {
-  const v = await db().get(key, { type: "json" });
-  return v ?? def;
+  let v = await db().get(key, { type: "text" });
+  if (v == null) return def;
+  if ((key === "products" || key === "config") && /photo-1(567207448260|733333737636|718347478205|704183922780)/.test(v)) {
+    for (const [a, b] of Object.entries(FOTOS_VIEJAS)) v = v.split(a).join(b);
+    await db().set(key, v);
+  }
+  return JSON.parse(v);
 }
 const setJSON = (key, val) => db().setJSON(key, val);
 

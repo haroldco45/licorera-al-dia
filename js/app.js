@@ -9,7 +9,7 @@
   };
   const saveCart = () => localStorage.setItem("ld_cart", JSON.stringify(S.cart));
   const prod = (id) => S.products.find((p) => p.id === id);
-  const catImg = () => "https://images.unsplash.com/photo-1733333737636-9b607a01edc3?fm=jpg&q=70&w=800&auto=format&fit=crop";
+  const catImg = () => "https://images.unsplash.com/photo-1665610969769-b334e8bed838?fm=jpg&q=70&w=800&auto=format&fit=crop";
   const isEn = () => getLang() === "en";
 
   /* ---------- edad ---------- */
@@ -290,7 +290,7 @@
   function exito(r, waUrl) {
     const m = document.createElement("div");
     m.className = "modal";
-    m.innerHTML = `<div class="box"><div class="pic" style="background-image:url('https://images.unsplash.com/photo-1704183922780-9374ba7e2b21?fm=jpg&q=70&w=900&auto=format&fit=crop')"></div><div class="in">
+    m.innerHTML = `<div class="box"><div class="pic" style="background-image:url('https://images.unsplash.com/photo-1725834387320-ef89e9478abd?fm=jpg&q=70&w=900&auto=format&fit=crop')"></div><div class="in">
       <h2>${t("orderOk")}</h2><p class="muted">${t("orderOkText")}</p>
       <p style="font-size:2rem;font-weight:800;color:var(--gold2);letter-spacing:2px">${r.id}</p>
       <a class="btn green block" href="${waUrl}" target="_blank" rel="noopener">WhatsApp</a>
