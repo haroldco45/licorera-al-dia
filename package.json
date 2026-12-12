@@ -1,0 +1,10 @@
+{
+  "name": "licorera-al-dia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Licorera al Día — tienda, domicilios con GPS, caja con escáner e inventario. Vibras Positivas HM.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

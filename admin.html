@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Administrador — Licorera al Día</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0d0907" />
+  <meta property="og:title" content="Licorera al Día — Administrador" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1534238190030-235ef5040458?fm=jpg&q=75&w=1200&h=630&fit=crop" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/img/icon-192.png" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body class="admin">
+  <!-- Ingreso -->
+  <section id="login" class="login hidden">
+    <div class="login-bg"></div>
+    <div class="box">
+      <div class="brand" style="font-size:2.4rem">LICORERA <span>AL DÍA</span></div>
+      <p class="muted" id="loginTxt">Ingrese su clave de administrador o de domiciliario.</p>
+      <input type="password" id="pin" placeholder="Clave" autocomplete="current-password" />
+      <input type="password" id="pin2" class="hidden" placeholder="Repita la clave" style="margin-top:8px" />
+      <button class="btn block" id="loginBtn" style="margin-top:12px">Entrar</button>
+      <p class="small muted" style="margin-top:14px"><a href="/">Ir a la tienda</a> · Vibras Positivas HM</p>
+    </div>
+  </section>
+
+  <!-- Aplicación -->
+  <section id="app" class="hidden">
+    <header class="topbar">
+      <div class="wrap">
+        <div class="brand" id="aBrand">LICORERA <span>AL DÍA</span></div>
+        <span class="pill" id="aStatus"><i class="dot"></i><b>...</b></span>
+        <div class="right row" style="gap:8px">
+          <button class="btn sm dark" id="aLang">English</button>
+          <a class="btn sm dark" href="/" target="_blank">Tienda</a>
+          <button class="btn sm ghost" id="logout">Salir</button>
+        </div>
+      </div>
+      <nav class="tabs wrap" id="tabs"></nav>
+    </header>
+    <main class="wrap" id="view"></main>
+  </section>
+
+  <div id="printArea"></div>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/scanner.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

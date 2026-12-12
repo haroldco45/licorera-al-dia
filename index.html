@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Licorera al Día — Domicilios de licor en minutos</title>
+  <meta name="description" content="Pida aguardiente, ron, cerveza, whisky, hielo y mecato a domicilio. Seguimiento con GPS y pago en efectivo, Nequi o Daviplata. Solo mayores de 18 años." />
+  <meta name="theme-color" content="#0d0907" />
+  <!-- Vista previa del enlace (foto real) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Licorera al Día" />
+  <meta property="og:title" content="Licorera al Día — Tu licorera a un clic" />
+  <meta property="og:description" content="Domicilios rápidos, combos para el partido, hielo y cerveza siempre fríos. Siga su pedido por GPS." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1718347478205-b896d59b1d6b?fm=jpg&q=75&w=1200&h=630&fit=crop" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:url" content="https://licorera-al-dia.netlify.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1718347478205-b896d59b1d6b?fm=jpg&q=75&w=1200&h=630&fit=crop" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/img/icon-192.png" />
+  <link rel="apple-touch-icon" href="/img/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Verificación de mayoría de edad -->
+  <div class="modal hidden" id="ageGate">
+    <div class="box">
+      <div class="pic" style="background-image:url('https://images.unsplash.com/photo-1566417713940-fe7c737a9ef2?fm=jpg&q=70&w=900&auto=format&fit=crop')"></div>
+      <div class="in">
+        <h2 data-i18n="ageTitle">Solo para mayores de edad</h2>
+        <p class="muted" data-i18n="ageText"></p>
+        <label data-i18n="ageBirth">Fecha de nacimiento</label>
+        <input type="date" id="birth" />
+        <p class="small" id="ageMsg" style="color:#ff8a8a"></p>
+        <button class="btn block" id="ageYes" data-i18n="ageEnter">Soy mayor de edad, entrar</button>
+        <button class="btn ghost block" id="ageNo" style="margin-top:8px" data-i18n="ageNo">Soy menor de edad</button>
+        <div class="row" style="margin-top:12px"><button class="btn sm dark langBtn" data-i18n="lang">English</button></div>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar">
+    <div class="wrap">
+      <div class="brand" id="brand">LICORERA <span>AL DÍA</span></div>
+      <span class="pill" id="statusPill"><i class="dot"></i><b id="statusTxt">...</b></span>
+      <div class="right row" style="gap:8px">
+        <button class="btn sm dark langBtn" data-i18n="lang">English</button>
+        <button class="btn sm cart-btn" id="openCart"><span data-i18n="cart">Carrito</span><span class="count" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="hero">
+    <div class="copy wrap">
+      <h1 id="heroTitle">LICORERA <em>AL DÍA</em></h1>
+      <p id="heroSlogan"></p>
+      <div class="row">
+        <a class="btn" href="#catalogo" data-i18n="featured">Los más pedidos</a>
+        <a class="btn ghost" href="#seguir" data-i18n="trackTitle">Siga su pedido</a>
+      </div>
+    </div>
+    <div class="dots" id="heroDots"></div>
+  </section>
+
+  <div class="ticker"><div class="track" id="ticker"></div></div>
+
+  <main class="wrap" id="catalogo">
+    <div id="stateBanner"></div>
+    <div class="toolbar">
+      <input id="q" type="search" data-i18n-ph="search" placeholder="Buscar..." autocomplete="off" />
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div id="featuredWrap">
+      <h2 class="section-title" data-i18n="featured">Los más pedidos</h2>
+      <div class="products" id="featured"></div>
+    </div>
+    <h2 class="section-title" id="catTitle"></h2>
+    <div class="products" id="grid"></div>
+    <p class="muted hidden" id="nothing" data-i18n="nothing"></p>
+
+    <section id="seguir" style="margin-top:46px">
+      <h2 class="section-title" data-i18n="trackTitle">Siga su pedido</h2>
+      <div class="row">
+        <input id="trackCode" class="grow" data-i18n-ph="trackCode" placeholder="Código" style="max-width:280px;text-transform:uppercase" />
+        <button class="btn" id="trackBtn" data-i18n="trackBtn">Buscar</button>
+      </div>
+      <div id="myOrders" class="row small" style="margin-top:10px"></div>
+      <div id="trackResult"></div>
+    </section>
+  </main>
+
+  <footer class="site">
+    <div class="wrap">
+      <div class="row" style="align-items:flex-start;gap:40px">
+        <div>
+          <div class="brand" style="font-size:2.2rem">LICORERA <span>AL DÍA</span></div>
+          <p class="muted" id="footAddr"></p>
+          <p class="small muted" data-i18n="points"></p>
+          <button class="btn sm dark hidden" id="installBtn" data-i18n="install">Instalar app</button>
+        </div>
+        <div>
+          <h3 data-i18n="hours">Horario de atención</h3>
+          <div class="hours" id="hours"></div>
+        </div>
+      </div>
+      <div class="legal"><div data-i18n="legal1"></div><div data-i18n="legal2"></div></div>
+      <p class="small muted" style="margin-top:18px"><span data-i18n="madeBy"></span> · <a href="/admin.html">Admin</a></p>
+    </div>
+  </footer>
+
+  <a class="btn fab" id="fab" href="#"><span><span data-i18n="cart">Carrito</span> (<span id="fabCount">0</span>)</span><b id="fabTotal">$0</b></a>
+
+  <!-- Carrito y pedido -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer">
+    <header><h2 data-i18n="cart">Carrito</h2><button class="x" id="closeCart">X</button></header>
+    <div class="content">
+      <div id="cartLines"></div>
+      <div id="checkout" class="hidden">
+        <h3 data-i18n="yourData">Sus datos</h3>
+        <label data-i18n="name">Nombre</label><input id="fNombre" autocomplete="name" />
+        <label data-i18n="phone">Celular</label><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" />
+        <label data-i18n="howGet">¿Cómo lo recibe?</label>
+        <div class="seg" id="entregaSeg">
+          <button data-v="domicilio" class="on" data-i18n="toDoor">A domicilio</button>
+          <button data-v="recoger" data-i18n="pickup">Recojo en el local</button>
+        </div>
+        <div id="domFields">
+          <button class="btn dark block" id="gpsBtn" style="margin-top:12px" data-i18n="useGps">Usar mi ubicación GPS</button>
+          <p class="small" id="gpsInfo"></p>
+          <iframe class="map hidden" id="gpsMap" loading="lazy" title="Mapa"></iframe>
+          <label data-i18n="address">Dirección</label><input id="fDir" autocomplete="street-address" />
+          <div class="grid2">
+            <div><label data-i18n="hood">Barrio</label><input id="fBarrio" /></div>
+            <div><label data-i18n="reference">Referencia</label><input id="fRef" /></div>
+          </div>
+        </div>
+        <label data-i18n="payment">Forma de pago</label><select id="fPago"></select>
+        <div id="pagaConWrap"><label data-i18n="payWith"></label><input id="fPagaCon" type="number" inputmode="numeric" /></div>
+        <p class="small muted hidden" id="nequiInfo"></p>
+        <label data-i18n="note">Nota</label><textarea id="fNota" rows="2"></textarea>
+        <label class="check" style="margin-top:14px"><input type="checkbox" id="fMayor" /> <span data-i18n="confirmAge"></span></label>
+      </div>
+    </div>
+    <footer>
+      <div class="sum"><span data-i18n="subtotal">Subtotal</span><b id="sSub">$0</b></div>
+      <div class="sum" id="sDomRow"><span data-i18n="delivery">Domicilio</span><b id="sDom">-</b></div>
+      <div class="sum total"><span data-i18n="total">Total</span><span id="sTot">$0</span></div>
+      <p class="small muted" id="domRules"></p>
+      <button class="btn block" id="goCheckout" data-i18n="checkout">Hacer pedido</button>
+      <button class="btn block hidden" id="sendOrder" data-i18n="send">Enviar pedido</button>
+    </footer>
+  </aside>
+
+  <script src="/js/i18n.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
