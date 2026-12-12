@@ -125,7 +125,7 @@ const LD = (() => {
   }
 
   function registerSW() {
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
   }
 
   return { money, esc, bogota, hoy, diasAtras, fechaBonita, hora12, km, mapEmbed, mapEmbedTwo, gmaps, gdir, waze, wa, telCO, getGPS, api, imgUrl, toast, beep, resizeImage, downloadFile, estado, registerSW };

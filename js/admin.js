@@ -25,6 +25,11 @@
 
   async function showLogin() {
     $("#login").classList.remove("hidden");
+    if (location.hostname.endsWith("github.io")) {
+      $("#loginTxt").innerHTML = "El administrador guarda los datos en Netlify, por eso solo funciona en la dirección de Netlify de la app (…netlify.app/admin.html), no en GitHub Pages.";
+      $("#loginBtn").disabled = true;
+      return;
+    }
     $("#app").classList.add("hidden");
     let setup = false;
     try { setup = !(await LD.api("auth/status", { token: "" })).configurado; } catch {}

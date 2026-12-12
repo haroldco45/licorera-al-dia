@@ -79,8 +79,9 @@
     let ban = "";
     if (!e.abierto) {
       if (e.motivo === "leySeca") ban = `<div class="banner"><b>${t("drySeason")}.</b> ${t("drySeasonUntil")} ${LD.fechaBonita(e.hasta, getLang())}. ${LD.esc(e.detalle || "")}</div>`;
-      else ban = `<div class="banner warn">${t("storeClosed")} ${e.abre ? `${t("opensAt")} ${LD.hora12(e.abre)}.` : ""}</div>`;
+      else ban = `<div class="banner warn">${t("storeClosed")} ${e.abre ? `${t("opensAt")} ${LD.hora12(e.abre)}` : ""}</div>`;
     }
+    if (S.demo) ban = `<div class="banner warn">${isEn() ? "Sample view: your order is sent by WhatsApp." : "Vista de muestra: su pedido se envía por WhatsApp."}</div>` + ban;
     $("#stateBanner").innerHTML = ban;
     horario();
   }
@@ -245,7 +246,7 @@
     btn.disabled = true; btn.textContent = t("sending");
     const ls = lines();
     try {
-      const r = await LD.api("orders", {
+      const r = S.demo ? { id: "WEB-" + Math.random().toString(36).slice(2, 6).toUpperCase(), total: c.total, domicilio: c.dom.valor || 0 } : await LD.api("orders", {
         method: "POST",
         body: {
           nombre: f("Nombre"), tel: f("Tel"), entrega: S.entrega, direccion: f("Dir"), barrio: f("Barrio"), referencia: f("Ref"),
@@ -372,8 +373,11 @@
       S.cfg = d.config; S.products = d.products;
       localStorage.setItem("ld_catalog", JSON.stringify(d));
     } catch (e) {
-      const cache = JSON.parse(localStorage.getItem("ld_catalog") || "null");
-      if (!cache) { LD.toast(e.message, "bad"); return; }
+      let cache = JSON.parse(localStorage.getItem("ld_catalog") || "null");
+      if (!cache) {
+        // Sin servidor (por ejemplo en GitHub Pages): catálogo de muestra y pedidos solo por WhatsApp
+        try { cache = await (await fetch("data/catalogo-demo.json")).json(); S.demo = true; } catch { LD.toast(e.message, "bad"); return; }
+      }
       S.cfg = cache.config; S.products = cache.products;
     }
     for (const id of Object.keys(S.cart)) if (!prod(id)) delete S.cart[id];

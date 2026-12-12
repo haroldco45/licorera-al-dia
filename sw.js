@@ -1,6 +1,6 @@
 // Service worker — Licorera al Día
 const CACHE = "licorera-v1";
-const SHELL = ["/", "/index.html", "/admin.html", "/css/styles.css", "/css/admin.css", "/js/common.js", "/js/i18n.js", "/js/app.js", "/js/admin.js", "/js/scanner.js", "/manifest.webmanifest", "/img/icon-192.png", "/img/icon-512.png"];
+const SHELL = ["./", "index.html", "admin.html", "css/styles.css", "css/admin.css", "js/common.js", "js/i18n.js", "js/app.js", "js/admin.js", "js/scanner.js", "manifest.webmanifest", "img/icon-192.png", "img/icon-512.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -11,8 +11,8 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  if (url.pathname.startsWith("/api/")) {
-    if (url.pathname.startsWith("/api/img/")) {
+  if (url.pathname.includes("/api/")) {
+    if (url.pathname.includes("/api/img/")) {
       e.respondWith(caches.match(e.request).then((r) => r || fetch(e.request).then((res) => { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); return res; })));
     }
     return;
@@ -20,6 +20,6 @@ self.addEventListener("fetch", (e) => {
   // Red primero para tener siempre la última versión; si no hay internet, copia guardada
   e.respondWith(
     fetch(e.request).then((res) => { const cp = res.clone(); caches.open(CACHE).then((c) => c.put(e.request, cp)); return res; })
-      .catch(() => caches.match(e.request).then((r) => r || caches.match("/index.html")))
+      .catch(() => caches.match(e.request).then((r) => r || caches.match("index.html")))
   );
 });
